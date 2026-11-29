@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200"><g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="205" cy="172" rx="190" ry="10" fill="#fff" opacity=".35"/><ellipse cx="60" cy="168" rx="50" ry="8" fill="#fff" opacity=".6"/><circle cx="395" cy="140" r="6" fill="#fff" opacity=".7"/><circle cx="410" cy="125" r="4" fill="#fff" opacity=".6"/>
+<path d="M25 138Q60 166 200 166Q335 166 392 118L378 111Q300 142 200 142Q90 142 25 138Z" fill="#102C35"/>
+<path d="M30 136C70 108 120 100 160 98L250 96C300 94 340 90 395 108C382 126 350 141 300 144L90 147C60 147 40 142 30 136Z" fill="#13BFC1"/>
+<path d="M44 132C130 118 250 112 372 112" fill="none" stroke="#F5FAF8" stroke-width="4"/>
+<rect x="105" y="82" width="130" height="18" rx="9" fill="#102C35"/>
+<path d="M255 97L284 64L298 67L290 97Z" fill="#B8E9E8" opacity=".75"/>
+<path d="M280 94L292 62M284 60L312 55" fill="none" stroke="#102C35" stroke-width="6"/>
+<rect x="20" y="118" width="26" height="14" rx="5" fill="#102C35"/>
+<text x="150" y="133" font-family="Georgia,serif" font-size="14" letter-spacing="3" fill="#F5FAF8" opacity=".9">NANDONI</text></g></svg>
