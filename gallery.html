@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallery — Nandoni Boat Cruise</title>
+<meta name="description" content="Photos and video from Nandoni Boat Cruise: jet skis, quad bikes and luxury cruises on the water.">
+<meta name="theme-color" content="#102C35">
+<meta property="og:title" content="Nandoni Boat Cruise — Make Waves. Live Wild.">
+<meta property="og:description" content="Premium jet ski adventures and luxury boat cruises.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-rides">
+<a class="skip" href="#main">Skip to content</a>
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__wave"></div>
+  <div class="loader__brand"><span>NANDONI</span><small>BOAT CRUISE</small></div>
+  <div class="loader__pct" id="loaderPct">0</div>
+</div>
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><b></b></div>
+<header class="nav scrolled" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="Nandoni Boat Cruise — home"><span>NANDONI</span><small>BOAT CRUISE</small></a>
+  <nav class="nav__links" id="navLinks" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="rides.html#grp-jetski">Jet ski</a>
+    <a href="rides.html#grp-quad">Quad bikes</a>
+    <a href="rides.html#grp-cruise">Cruises</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+  <a class="btn btn--sm btn--glass magnetic" href="rides.html#book" data-cursor="Book">Book now</a>
+  <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<main id="main">
+<section class="subhero" style="min-height:44svh">
+  <video id="subVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero.jpg" src="assets/video/hero.mp4" aria-hidden="true"></video>
+  <div class="hero__shade"></div>
+  <div class="subhero__in">
+    <a class="back" href="index.html">← Back to home</a>
+    <p class="eyebrow" style="color:var(--aqua)">Gallery</p>
+    <h1 class="display" style="color:#fff">Life at <em style="color:var(--turq)">full throttle</em></h1>
+  </div>
+</section>
+<section class="gallery section section--sand" id="gallery">
+  <div class="gallery__head">
+    <div class="chips" role="group" aria-label="Filter gallery" data-reveal>
+      <button class="is-on" data-filter="all">All</button>
+      <button data-filter="bts">Behind the scenes</button>
+    </div>
+  </div>
+  <div class="mosaic" id="mosaic"></div>
+</section>
+
+</main>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
+  <button class="lightbox__x" id="lbClose" aria-label="Close">✕</button>
+  <button class="lightbox__n lightbox__n--p" id="lbPrev" aria-label="Previous">←</button>
+  <figure id="lbFig"></figure>
+  <button class="lightbox__n lightbox__n--n" id="lbNext" aria-label="Next">→</button>
+</div>
+
+<footer class="foot"><span>© <span id="yr"></span> Nandoni Boat Cruise</span><a href="index.html">Home</a><a href="#top">Back to top ↑</a></footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
