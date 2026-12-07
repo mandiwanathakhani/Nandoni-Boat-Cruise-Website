@@ -12,11 +12,14 @@ export function initBooking({ rows: experiences, live }) {
   let st = { category: null, exp: null, day: null, slot: null, duration: null, participants: 2, name: "", email: "", phone: "", notes: "" };
   let slots = null, slotsErr = "", blocked = new Set();
 
-  const wa = !live || !isConfigured();
-  if (wa) {
-    notice.hidden = false; notice.classList.remove("bad");
-    notice.innerHTML = "<b>Book on WhatsApp.</b> Choose your ride, date and time, add your details, and we'll open WhatsApp with your booking request ready to send to us. We confirm availability and payment there.";
+  const wa = false; // bookings are made on the site (no WhatsApp step)
+  if (!live || !isConfigured()) {
+    notice.hidden = false; notice.classList.add("bad");
+    notice.innerHTML = "<b>Online booking is temporarily unavailable.</b> Please try again in a little while, or call us on " + CONFIG.PHONE_DISPLAY + ".";
   }
+  { const q = new URLSearchParams(location.search);
+    if (q.get("paid")) { notice.hidden = false; notice.classList.remove("bad"); notice.innerHTML = "<b>Thank you!</b> Your payment is being confirmed. You will receive a confirmation email shortly. Reference: <b>" + esc(q.get("paid")) + "</b>"; }
+    else if (q.get("cancelled")) { notice.hidden = false; notice.classList.add("bad"); notice.innerHTML = "<b>Payment was cancelled.</b> Your booking request is saved. Please contact us on " + esc(CONFIG.PHONE_DISPLAY) + " to complete it. Reference: <b>" + esc(q.get("cancelled")) + "</b>"; } }
   const waUrl = () => {
     const lines = ["Hi Nandoni Boat Cruise, I'd like to make a booking:", "",
       `*Type:* ${{ jetski: "Jet ski", quad: "Quad bike", cruise: "Boat cruise" }[st.category] || ""}`,
@@ -90,7 +93,7 @@ export function initBooking({ rows: experiences, live }) {
     <div class="row"><label class="field">First name<input name="first" autocomplete="given-name" required minlength="2" maxlength="40" value="${esc(st.first||"")}"><span class="err" data-e="first"></span></label>
     <label class="field">Surname<input name="last" autocomplete="family-name" required minlength="2" maxlength="40" value="${esc(st.last||"")}"><span class="err" data-e="last"></span></label></div>
     <div class="row"><label class="field">Contact number<input name="phone" type="tel" autocomplete="tel" required inputmode="tel" maxlength="20" placeholder="+27 82 000 0000" value="${esc(st.phone)}"><span class="err" data-e="phone"></span></label>
-    <label class="field">Email (optional)<input name="email" type="email" autocomplete="email" maxlength="120" value="${esc(st.email)}"><span class="err" data-e="email"></span></label></div>
+    <label class="field">Email${wa ? " (optional)" : ""}<input name="email" type="email" autocomplete="email" maxlength="120" value="${esc(st.email)}"><span class="err" data-e="email"></span></label></div>
     <label class="field" style="margin-top:1rem">Notes (optional)<textarea name="notes" rows="3" maxlength="500">${esc(st.notes)}</textarea></label>
     ${nav(true, true, "Review booking")}</form>`;
   /* 5 */
@@ -106,7 +109,7 @@ export function initBooking({ rows: experiences, live }) {
   /* 6 */
   const vDone = () => result.wa ? `<div class="confirm"><span class="badge">Almost done</span><p class="note" style="margin-top:1rem">WhatsApp should have opened with your booking details ready. Tap <b>Send</b> there so we receive it. We will reply to confirm.</p><p>${esc(st.exp.name)} · ${fmtDay(st.day)} at ${esc(st.slot)}<br><b>${money(total(), st.exp.currency)}</b> · ${st.participants} guest${st.participants > 1 ? "s" : ""}</p><div class="actions" style="justify-content:center"><a class="btn btn--primary" href="${esc(result.url)}" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn btn--line" data-new>Make another booking</button></div></div>` : `<div class="confirm"><span class="badge">Status: Pending approval</span><p class="note" style="margin-top:1rem">Your request is saved. We'll email ${esc(st.email)} once it's approved.</p>
     <div class="ref">${esc(result.reference)}</div><p>${esc(st.exp.name)} · ${fmtDay(st.day)} at ${esc(st.slot)}<br><b>${money(result.total_price, result.currency)}</b> · ${st.participants} guest${st.participants > 1 ? "s" : ""}</p>
-    <div class="actions" style="justify-content:center"><button class="btn btn--primary" data-pay>Pay online</button><button class="btn btn--line" data-new>Make another booking</button></div><div id="payMsg"></div></div>`;
+    <div class="actions" style="justify-content:center">${CONFIG.PAYMENTS_ENABLED ? `<button class="btn btn--primary" data-pay>Pay online</button>` : ""}<button class="btn btn--line" data-new>Make another booking</button></div><p class="note" style="margin-top:1rem;text-align:center">Your booking request has been received. Keep your reference above. We will contact you on the number or email you gave to confirm your booking${CONFIG.PAYMENTS_ENABLED ? "" : " and arrange payment"}.</p><div id="payMsg"></div></div>`;
 
   async function loadSlots() {
     if (!st.day || !st.exp) return;
@@ -136,7 +139,8 @@ export function initBooking({ rows: experiences, live }) {
         if (d.first.trim().length < 2) er.first = "Enter your first name.";
         if (d.last.trim().length < 2) er.last = "Enter your surname.";
         if (!/^[0-9 +()\-]{7,20}$/.test(d.phone.trim())) er.phone = "Enter a valid number (digits, +, spaces).";
-        if (d.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) er.email = "Enter a valid email address.";
+        if (!wa && !d.email.trim()) er.email = "Please enter your email address.";
+        else if (d.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())) er.email = "Enter a valid email address.";
         f.querySelectorAll("[data-e]").forEach((s) => (s.textContent = er[s.dataset.e] || ""));
         Object.assign(st, { first: d.first.trim(), last: d.last.trim(), name: (d.first.trim()+" "+d.last.trim()), phone: d.phone.trim(), email: d.email.trim(), notes: d.notes.trim() });
         if (!Object.keys(er).length) go(4); else f.querySelector(`[name=${Object.keys(er)[0]}]`).focus();

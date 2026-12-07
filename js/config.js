@@ -1,8 +1,10 @@
 // ── Site configuration — edit these values (no build step needed) ──
 export const CONFIG = {
   // Supabase → Project Settings → API. The anon key is safe to expose; RLS protects the data.
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://guipkusrtqlxccieijwj.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_hXgYGG__bPiaq9UjOasVdA_H-rPt96a",
+
+  PAYMENTS_ENABLED: false, // set to true once an online payment provider is connected
 
   // PLACEHOLDERS — replace with real business details
   PHONE_DISPLAY: "+27 76 600 0598",
